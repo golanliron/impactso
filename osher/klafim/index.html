@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קלפי שאלות · אושר הוא לא במקרה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ערכת קלפי השאלות של "אושר הוא לא במקרה" (רויטל אמיר) · impactos
+     על המסך: חפיסה דיגיטלית. בהדפסה: דפי A4, 9 קלפים 63×88 מ"מ בדף, עם קווי חיתוך ודף גב אחרי כל דף. */
+  :root{--navy:#0f2f52;--navy2:#2b5a7a;--teal:#3a8f86;--teal2:#5fb3a6;--gold:#c8955a;--gold2:#e2b886;--paper:#fbfaf7;--ink:#1d2b3a;--muted:#5a6b7c;--ease:cubic-bezier(.2,.75,.2,1)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Heebo",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+    background:radial-gradient(ellipse 60% 40% at 100% 0%,rgba(95,179,166,.16),transparent 70%),radial-gradient(ellipse 60% 45% at 0% 100%,rgba(226,184,134,.22),transparent 70%),var(--paper);
+    background-attachment:fixed;min-height:100vh}
+  em{font-style:normal}
+
+  /* ===== הקלף (משותף למסך ולהדפסה). --u = מילימטר אחד בקלף ===== */
+  .card{--u:1mm;position:relative;width:calc(var(--u)*63);height:calc(var(--u)*88);border-radius:calc(var(--u)*3.2);overflow:hidden;background:#fff;color:var(--ink)}
+  .front{display:flex;flex-direction:column;background:linear-gradient(180deg,#fff 0%,#fbfaf7 100%)}
+  .front .band{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*3.6) calc(var(--u)*4.4) calc(var(--u)*3.2);background:var(--c);color:#fff}
+  .front .band i{flex:0 0 auto;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);transform:rotate(45deg);background:#fff;opacity:.9}
+  .front .band span{font-weight:800;font-size:calc(var(--u)*3.1);letter-spacing:.02em;line-height:1.15}
+  .front .q{flex:1;display:flex;align-items:center;padding:calc(var(--u)*3) calc(var(--u)*5.2);font-weight:800;color:var(--navy);line-height:1.28;font-size:calc(var(--u)*var(--fs,4.6))}
+  .front .q.two{flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(var(--u)*2.4)}
+  .front .q.two small{display:block;font-size:.82em;font-weight:700;color:var(--navy2)}
+  .front .waves{position:absolute;left:0;right:0;bottom:calc(var(--u)*8);height:calc(var(--u)*12);opacity:.35}
+  .front .waves svg{width:100%;height:100%;display:block}
+  .front .foot{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 calc(var(--u)*4.4) calc(var(--u)*3.4);font-size:calc(var(--u)*2.3);color:var(--muted);position:relative}
+  .front .foot b{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;font-size:calc(var(--u)*2.7)}
+  .front::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(var(--u)*.35) rgba(226,184,134,.55);pointer-events:none}
+  /* קלף "איך משחקים" */
+  .front.how .q{flex-direction:column;align-items:flex-start;justify-content:center;font-size:calc(var(--u)*3.15);font-weight:500;color:var(--ink);gap:calc(var(--u)*1.6)}
+  .front.how .q h4{margin:0;font-size:calc(var(--u)*5.2);font-weight:900;color:var(--navy);line-height:1.05}
+  .front.how .q p{margin:0;line-height:1.38}
+  .front.how .q p b{color:var(--teal);font-weight:800}
+
+  /* גב */
+  .back{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(95,179,166,.4),transparent 70%),radial-gradient(ellipse 70% 55% at 0% 100%,rgba(200,149,90,.42),transparent 70%),linear-gradient(160deg,#123a63,#0b2542);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .back svg.rose{width:calc(var(--u)*44);height:calc(var(--u)*44);display:block}
+  .back .t1{margin-top:calc(var(--u)*3);font-weight:900;font-size:calc(var(--u)*5.6);line-height:1.02;letter-spacing:-.01em}
+  .back .t1 em{color:var(--teal2)}
+  .back .t2{margin-top:calc(var(--u)*1.6);font-weight:500;font-size:calc(var(--u)*2.7);color:var(--gold2)}
+  .back .t3{position:absolute;bottom:calc(var(--u)*4);left:0;right:0;font-size:calc(var(--u)*2.1);color:rgba(255,255,255,.55);letter-spacing:.04em}
+  .back::after{content:"";position:absolute;inset:calc(var(--u)*2.6);border-radius:calc(var(--u)*2);border:calc(var(--u)*.3) solid rgba(226,184,134,.55);pointer-events:none}
+
+  /* ===== מסך: חפיסה דיגיטלית ===== */
+  .screen{max-width:980px;margin:0 auto;padding:26px 20px 30px}
+  .lbl{display:inline-flex;align-items:center;gap:12px;font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.06em}
+  .lbl::before{content:"";width:34px;height:2px;background:var(--gold2)}
+  h1{font-weight:900;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;letter-spacing:-.02em;color:var(--navy);margin:8px 0 6px}
+  h1 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chips button{font:inherit;font-size:.88rem;font-weight:700;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px rgba(43,90,122,.22);display:inline-flex;align-items:center;gap:7px}
+  .chips button i{width:9px;height:9px;transform:rotate(45deg);background:var(--c,var(--gold))}
+  .chips button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+  .table{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}
+  .stage{perspective:1600px;display:grid;place-items:center}
+  .flip{position:relative;width:min(78vw,360px);aspect-ratio:63/88;cursor:pointer;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+  .flip.open{transform:rotateY(180deg)}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 22px 34px rgba(15,47,82,.35))}
+  .flip .face .card{--u:calc(min(78vw,360px)/63)}
+  .flip .face.q-side{transform:rotateY(180deg)}
+  .flip.deal{animation:deal .6s var(--ease)}
+  @keyframes deal{from{transform:translateY(-30px) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+  .nav{display:grid;place-items:center}
+  .nav button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(43,90,122,.25),0 8px 20px -14px rgba(15,47,82,.6)}
+  .nav button svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nav button:disabled{opacity:.3;cursor:default}
+  .hint{text-align:center;color:var(--muted);font-size:.9rem;margin:14px 0 0}
+  .bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--navy));box-shadow:0 12px 28px -14px rgba(15,47,82,.8);display:inline-flex;align-items:center;gap:8px}
+  .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .btn.teal{background:linear-gradient(135deg,var(--teal2),var(--teal))}
+  .btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--gold2)}
+  .btn:focus-visible,.chips button:focus-visible,.nav button:focus-visible,.flip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .count{text-align:center;font-weight:800;color:var(--gold);margin-top:10px;font-variant-numeric:tabular-nums}
+  footer{text-align:center;padding:18px 20px 24px;font-size:.8rem;color:var(--muted)}
+  footer .cr{font-size:.72rem;color:#8A97A6;margin-top:4px}
+  footer a{color:inherit}
+  #print{display:none}
+  :fullscreen .screen{max-width:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  :fullscreen .flip,:fullscreen .flip .face .card{}
+  :fullscreen .flip{width:min(46vh,420px)}
+  :fullscreen .flip .face .card{--u:calc(min(46vh,420px)/63)}
+  @media (max-width:560px){
+    .table{grid-template-columns:1fr;gap:12px}
+    .nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ===== הדפסה ===== */
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .screen,footer{display:none!important}
+    #print{display:block}
+    .sheet{position:relative;width:210mm;height:297mm;page-break-after:always;break-after:page;overflow:hidden}
+    .sheet:last-child{page-break-after:auto;break-after:auto}
+    .sheet .slot{position:absolute}
+    .sheet .card{border-radius:0}
+    .sheet .card::after{border-radius:0}
+    .sheet .back::after{border-radius:2mm}
+    .sheet .mark{position:absolute;background:#9aa7b4}
+    .sheet .cap{position:absolute;bottom:6mm;left:0;right:0;text-align:center;font-size:8pt;color:#9aa7b4}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="lbl">רויטל אמיר · אושר הוא לא במקרה</div>
+  <h1>קלפי <em>שאלות</em></h1>
+  <p class="sub">43 שאלות למחשבה מתוך המצגת. לבחור חפיסה או לשלוף קלף אקראי, להפוך ולשוחח.</p>
+  <div class="chips" id="chips" role="group" aria-label="בחירת חפיסה"></div>
+  <div class="table">
+    <div class="nav"><button type="button" id="prev" aria-label="הקלף הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="stage"><div class="flip" id="flip" tabindex="0" role="button" aria-label="הפיכת הקלף"></div></div>
+    <div class="nav"><button type="button" id="next" aria-label="הקלף הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  </div>
+  <div class="count" id="count"></div>
+  <p class="hint">נוגעים בקלף כדי להפוך אותו · במקלדת: רווח להפיכה, חיצים למעבר</p>
+  <div class="bar">
+    <button class="btn teal" id="rand"><svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 4l2 3-2 3M18 14l2 3-2 3"/></svg>קלף אקראי</button>
+    <button class="btn ghost" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>מסך מלא להקרנה</button>
+    <button class="btn ghost" id="printBtn"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>הדפסת הערכה</button>
+  </div>
+</div>
+
+<footer>
+  רויטל אמיר · אושר הוא לא במקרה
+  <div class="cr">נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos · impactos.co.il</a></div>
+</footer>
+
+<div id="print" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  /* השאלות מילה במילה מתוך שקפי "שאלות למחשבה" במצגת, לפי סדר המצגת */
+  var DECKS = [
+    { name: 'החיים והתוכניות שלנו', c: '#2b5a7a', q: [
+      'מתי בפעם האחרונה המציאות אילצה אתכם לחשב מסלול מחדש?',
+      'איזה אירוע בחייכם עיצב את המנהיגים שאתם היום?',
+      'האם אתם מנהלים את החיים שלכם או בעיקר מגיבים למה שקורה בהם?' ] },
+    { name: 'חוסן, התמדה ותקווה', c: '#0f2f52', q: [
+      'על איזה חלום ויתרתם משום שהדרך אליו הייתה קשה מדי?',
+      'האם אתם יודעים להבחין בין הצורך לוותר על הדרך לבין הצורך לוותר על המטרה?',
+      'מה אתם עושים כמנהיגים כשהמציאות אינה מתנהלת לפי התוכנית שלכם?',
+      'איך אתם מצליחים לשמר תקווה אצל האנשים שלכם בתקופות של חוסר ודאות?' ] },
+    { name: 'מסוגלות והעצמה', c: '#3a8f86', q: [
+      'האם יש בארגון שלכם אדם שיכול להגיע הרבה יותר רחוק, אם רק מישהו יאמין בו וייתן לו הזדמנות?',
+      'מי האמין בכם לפני שאתם האמנתם בעצמכם?',
+      'האם אתם מודדים את האנשים שלכם לפי התוצאה או גם לפי הדרך שעברו?',
+      'מתי בפעם האחרונה נתתם לאדם הזדמנות שהוא בעצמו לא חשב שהוא ראוי לה?',
+      'האם אתם מפתחים אנשים עצמאיים או אנשים שתלויים בכם?',
+      'מה אתם רואים באנשים שלכם שהם עדיין לא מצליחים לראות בעצמם?' ] },
+    { name: 'משמעות וסדרי עדיפויות', c: '#8a6236', q: [
+      'האם יומן העבודה שלכם משקף את מה שבאמת חשוב לכם?',
+      'מתי בפעם האחרונה התעניינתם בעובד שלכם בלי קשר למשימה שהוא צריך לבצע?',
+      'מה אתם דוחים למחר, למרות שאתם יודעים שהוא חשוב כבר היום?',
+      'האם האנשים החשובים לכם יודעים עד כמה הם חשובים לכם?',
+      'אילו דברים שמעסיקים אתכם היום באמת יהיו משמעותיים בעוד חמש שנים?' ] },
+    { name: 'משמעות וחזון', c: '#1f5f7a', q: [
+      'האם האנשים שלכם יודעים רק מה הם צריכים לעשות, או גם למה הם עושים את זה?',
+      'אם נוציא מהארגון שלכם את כל המשימות והיעדים, מהי הסיבה שבגללה הוא קיים?',
+      'האם החזון שלכם נמצא על הקיר או בא לידי ביטוי בהתנהלות היומיומית?',
+      'מה גורם לאנשים שלכם לקום בבוקר ולרצות להגיע לעבודה?' ] },
+    { name: 'ראיית הטוב', c: '#c8955a', q: [
+      'מה טוב בארגון שלכם שכבר הפסקתם לשים לב אליו?',
+      'האם אתם משקיעים יותר זמן בתיקון חולשות או בפיתוח חוזקות?',
+      'אם הייתי שואלת את העובדים שלכם מה אתם רואים בהם, מה הם היו עונים?',
+      'האם אתם יודעים לזהות הצלחה גם כשהיא קטנה ושקטה?' ] },
+    { name: 'אנשים ושייכות', c: '#2f7a72', q: [
+      'מתי בפעם האחרונה גרמתם למישהו בארגון להרגיש שהוא מיוחד?',
+      'האם יש בארגון שלכם אדם שמרגיש שקוף?',
+      'האם האנשים שלכם מרגישים שהם חלק ממשהו גדול יותר?',
+      'אם מחר אחד העובדים שלכם לא יגיע לעבודה, האם תחסר לכם העשייה שלו או גם האדם שהוא?' ] },
+    { name: 'השפעה – מחלום למציאות', c: '#4b4f8a', q: [
+      'איזה רעיון אתם נושאים איתכם כבר שנים ועדיין לא העזתם לממש?',
+      'מה הייתם עושים אחרת אילולא פחדתם להיכשל?',
+      'האם הרצון שלכם לעשות דברים באופן מושלם מונע מכם לפעמים להתחיל?',
+      'מה נוצר בארגון שלכם בזכות העובדה שאתם נמצאים בו?',
+      'אילו דברים ימשיכו להתקיים בארגון גם אחרי שתעזבו אותו?' ] },
+    { name: 'אושר ארגוני', c: '#5fb3a6', q: [
+      'האם הייתם רוצים להיות עובדים בארגון שאתם מנהלים?',
+      'האם האנשים שלכם מגיעים לעבודה כי הם צריכים או כי הם גם רוצים?',
+      'איך האנשים שלכם מרגישים כשהם יוצאים משיחה איתכם?',
+      'האם ההצלחה בארגון שלכם באה על חשבון האנשים או בזכות ההתפתחות שלהם?',
+      'מה אתם עושים באופן מכוון כדי שיהיה לאנשים שלכם טוב יותר?' ] },
+    { name: 'הבחירה שלי', c: '#a8692a', q: [
+      ['איזה אדם יזכה לחיים קצת יותר טובים בזכות המנהיגות שלכם?', 'ומה אתם בוחרים לעשות כבר ממחר בבוקר כדי שזה יקרה?'],
+      'איזה עוגן אני רוצה לחזק?',
+      'איזו פעולה אחת קטנה אני בוחר או בוחרת לעשות אחרת?' ] }
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var ALL = [];
+  DECKS.forEach(function (d, di) { d.q.forEach(function (q) { ALL.push({ d: di, q: q }); }); });
+  var TOTAL = ALL.length;
+  ALL.forEach(function (c, i) { c.n = i + 1; });
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  /* גלים קטנים בתחתית הקלף, בצבע החפיסה */
+  function waves(c) {
+    var s = '<svg viewBox="0 0 200 40" preserveAspectRatio="none">';
+    for (var i = 0; i < 5; i++) {
+      var d = '', a = 4 + i * 2.2, k = .045 + i * .006, ph = i * .9;
+      for (var x = 0; x <= 200; x += 4) d += (x ? 'L' : 'M') + x + ' ' + (20 + a * Math.sin(x * k + ph)).toFixed(1);
+      s += '<path d="' + d + '" fill="none" stroke="' + (i % 2 ? '#e2b886' : c) + '" stroke-width="' + (i % 2 ? .9 : .7) + '"/>';
+    }
+    return s + '</svg>';
+  }
+  function fsFor(text) { var L = text.length; return L <= 32 ? 5.6 : L <= 50 ? 5 : L <= 70 ? 4.5 : L <= 90 ? 4.1 : 3.8; }
+
+  function front(c) {
+    var d = DECKS[c.d], q = c.q, body;
+    if (Array.isArray(q)) body = '<div class="q two" style="--fs:4.1"><span>' + esc(q[0]) + '</span><small>' + esc(q[1]) + '</small></div>';
+    else body = '<div class="q" style="--fs:' + fsFor(q) + '">' + esc(q) + '</div>';
+    return '<div class="card front" style="--c:' + d.c + '"><div class="band"><i></i><span>' + esc(d.name) + '</span></div>' + body +
+      '<div class="waves">' + waves(d.c) + '</div>' +
+      '<div class="foot"><span>אושר הוא לא במקרה</span><b>' + pad(c.n) + '/' + TOTAL + '</b></div></div>';
+  }
+  function howCard() {
+    return '<div class="card front how" style="--c:#0f2f52"><div class="band"><i></i><span>לפני שמתחילים</span></div>' +
+      '<div class="q"><h4>איך משחקים</h4>' +
+      '<p><b>1.</b> שולפים קלף, או בוחרים חפיסה לפי נושא המפגש.</p>' +
+      '<p><b>2.</b> קוראים את השאלה בקול ונותנים דקה לחשוב.</p>' +
+      '<p><b>3.</b> משתפים בזוגות או במעגל. אין תשובה נכונה.</p>' +
+      '<p><b>4.</b> בסוף כל אחד בוחר פעולה אחת קטנה לממחר בבוקר.</p></div>' +
+      '<div class="foot"><span>רויטל אמיר · impactos</span><b>' + TOTAL + ' קלפים</b></div></div>';
+  }
+  /* הגב: שושנת הרוחות של המצגת */
+  function back() {
+    var cx = 50, cy = 50, s = '<svg class="rose" viewBox="0 0 100 100" aria-hidden="true">';
+    s += '<circle cx="50" cy="50" r="46" fill="none" stroke="#e2b886" stroke-width=".6" opacity=".7"/>';
+    s += '<circle cx="50" cy="50" r="40" fill="none" stroke="#e2b886" stroke-width=".4" stroke-dasharray="1.2 2.4" opacity=".7"/>';
+    s += '<circle cx="50" cy="50" r="28" fill="none" stroke="#5fb3a6" stroke-width=".35" opacity=".6"/>';
+    for (var t = 0; t < 72; t++) {
+      var a = t * 5 * Math.PI / 180, big = t % 9 === 0, r1 = 46, r2 = big ? 50 : 48;
+      s += '<line x1="' + (cx + Math.cos(a) * r1).toFixed(2) + '" y1="' + (cy + Math.sin(a) * r1).toFixed(2) + '" x2="' + (cx + Math.cos(a) * r2).toFixed(2) + '" y2="' + (cy + Math.sin(a) * r2).toFixed(2) + '" stroke="#e2b886" stroke-width="' + (big ? .6 : .3) + '" opacity=".8"/>';
+    }
+    function pt(deg, L, w, c1, c2) {
+      var a = deg * Math.PI / 180, tx = cx + Math.cos(a) * L, ty = cy + Math.sin(a) * L, px = Math.cos(a + Math.PI / 2) * w, py = Math.sin(a + Math.PI / 2) * w;
+      return '<polygon points="' + tx.toFixed(2) + ',' + ty.toFixed(2) + ' ' + (cx + px).toFixed(2) + ',' + (cy + py).toFixed(2) + ' 50,50" fill="' + c1 + '"/>' +
+        '<polygon points="' + tx.toFixed(2) + ',' + ty.toFixed(2) + ' ' + (cx - px).toFixed(2) + ',' + (cy - py).toFixed(2) + ' 50,50" fill="' + c2 + '"/>';
+    }
+    [45, 135, 225, 315].forEach(function (d) { s += pt(d, 22, 2.6, '#c8955a', '#e2b886'); });
+    s += pt(-90, 40, 5, '#ffffff', '#cfe3ef') + pt(90, 40, 5, '#c8955a', '#e2b886') + pt(0, 32, 4.2, '#5fb3a6', '#3a8f86') + pt(180, 32, 4.2, '#5fb3a6', '#3a8f86');
+    s += '<circle cx="50" cy="50" r="2.4" fill="#0f2f52" stroke="#fff" stroke-width=".8"/></svg>';
+    return '<div class="card back">' + s + '<div class="t1">אושר הוא<br><em>לא במקרה</em></div><div class="t2">רויטל אמיר</div><div class="t3">impactos</div></div>';
+  }
+
+  /* ===== דפי ההדפסה ===== */
+  (function buildPrint() {
+    var cards = [howCard()].concat(ALL.map(front));
+    var W = 63, H = 88, X0 = (210 - 3 * W) / 2, Y0 = (297 - 3 * H) / 2;
+    var out = '';
+    function marks() {
+      var m = '', L = 5, G = 1.5;
+      for (var c = 0; c <= 3; c++) { var x = X0 + c * W; m += '<i class="mark" style="left:' + (x - .1) + 'mm;top:' + (Y0 - G - L) + 'mm;width:.2mm;height:' + L + 'mm"></i><i class="mark" style="left:' + (x - .1) + 'mm;top:' + (Y0 + 3 * H + G) + 'mm;width:.2mm;height:' + L + 'mm"></i>'; }
+      for (var r = 0; r <= 3; r++) { var y = Y0 + r * H; m += '<i class="mark" style="top:' + (y - .1) + 'mm;left:' + (X0 - G - L) + 'mm;height:.2mm;width:' + L + 'mm"></i><i class="mark" style="top:' + (y - .1) + 'mm;left:' + (X0 + 3 * W + G) + 'mm;height:.2mm;width:' + L + 'mm"></i>'; }
+      return m;
+    }
+    var pages = Math.ceil(cards.length / 9), bk = back();
+    for (var p = 0; p < pages; p++) {
+      var f = '<div class="sheet">' + marks();
+      var b = '<div class="sheet">' + marks();
+      for (var k = 0; k < 9; k++) {
+        var idx = p * 9 + k; if (idx >= cards.length) break;
+        var col = k % 3, row = Math.floor(k / 3);
+        /* בעברית הקלף הראשון בימין; בגב מראה אופקית כדי שיתאים בהדפסה דו־צדדית */
+        var xf = X0 + (2 - col) * W, xb = X0 + col * W, y = Y0 + row * H;
+        f += '<div class="slot" style="left:' + xf + 'mm;top:' + y + 'mm">' + cards[idx] + '</div>';
+        b += '<div class="slot" style="left:' + xb + 'mm;top:' + y + 'mm">' + bk + '</div>';
+      }
+      out += f + '<div class="cap">דף ' + (p + 1) + ' מתוך ' + pages + ' · פנים · לחתוך לאורך הסימונים</div></div>';
+      out += b + '<div class="cap">גב · הדפסה דו־צדדית, היפוך בצד הארוך</div></div>';
+    }
+    document.getElementById('print').innerHTML = out;
+  })();
+
+  /* ===== חפיסה דיגיטלית ===== */
+  var flip = document.getElementById('flip'), chips = document.getElementById('chips');
+  var deck = -1, list = ALL.slice(), pos = 0;
+  var ch = '<button type="button" data-d="-1" aria-pressed="true"><i style="--c:var(--gold)"></i>כל השאלות</button>';
+  DECKS.forEach(function (d, i) { ch += '<button type="button" data-d="' + i + '" aria-pressed="false" style="--c:' + d.c + '"><i></i>' + esc(d.name) + '</button>'; });
+  chips.innerHTML = ch;
+  chips.querySelectorAll('button').forEach(function (b) {
+    b.onclick = function () {
+      deck = +b.getAttribute('data-d');
+      chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      list = deck < 0 ? ALL.slice() : ALL.filter(function (c) { return c.d === deck; });
+      pos = 0; show(false);
+    };
+  });
+  function show(open) {
+    var c = list[pos];
+    flip.classList.remove('open', 'deal'); void flip.offsetWidth;
+    flip.innerHTML = '<div class="face">' + back() + '</div><div class="face q-side">' + front(c) + '</div>';
+    flip.classList.add('deal');
+    if (open) setTimeout(function () { flip.classList.add('open'); }, 450);
+    document.getElementById('count').textContent = (pos + 1) + ' מתוך ' + list.length;
+    document.getElementById('prev').disabled = pos === 0;
+    document.getElementById('next').disabled = pos === list.length - 1;
+  }
+  function turn() { flip.classList.toggle('open'); }
+  flip.onclick = turn;
+  document.getElementById('next').onclick = function () { if (pos < list.length - 1) { pos++; show(false); } };
+  document.getElementById('prev').onclick = function () { if (pos > 0) { pos--; show(false); } };
+  document.getElementById('rand').onclick = function () {
+    var r; do { r = Math.floor(Math.random() * list.length); } while (list.length > 1 && r === pos);
+    pos = r; show(true);
+  };
+  document.getElementById('full').onclick = function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  };
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('.chips')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); turn(); }
+    else if (e.key === 'ArrowLeft') document.getElementById('next').click();
+    else if (e.key === 'ArrowRight') document.getElementById('prev').click();
+  });
+  show(false);
+})();
+</script>
+</body>
+</html>
