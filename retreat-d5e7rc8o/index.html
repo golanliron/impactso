@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>אלבום התמונות · רטריט מקצועי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d3a34;--blue:#2f5a50;--gold:#b9824f;--gold2:#e6c49a;--teal:#3a8f86;--ink:#1f2a28;--mute:#66736f;--paper:#f6f4ef;--line:#e3ddd1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.top{background:#fff;text-align:center;padding:14px 16px 0}
+.top img.logo{height:46px}
+.art{display:block;width:100%;max-width:900px;height:auto;margin:6px auto 0}
+.hero{background:var(--navy);color:#fff;padding:24px 18px 26px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1100px;margin:0 auto}
+.kick{font-size:13px;font-weight:700;color:var(--gold2)}
+h1{margin:6px 0 4px;font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.15}
+.hero p{margin:0;color:#dfe8f2;font-size:16px}
+main{padding:18px 16px 40px}
+.find{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(15,47,82,.06)}
+.find h2{margin:0;font-size:21px;color:var(--navy)}
+.find p{margin:6px 0 0;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:0;font:700 16px Heebo,Arial,sans-serif;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid #c9d3de}
+.btn.gold{background:var(--gold)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn[disabled]{opacity:.6;cursor:default}
+.small{font-size:13px;color:var(--mute);line-height:1.55;margin-top:10px}
+.status{margin-top:12px;font-weight:500;color:var(--navy);min-height:1px}
+.res{margin-top:18px}
+.res h3{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(247,243,236,.96);backdrop-filter:blur(6px);margin:22px -16px 0;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:500 14px Heebo,Arial,sans-serif;color:var(--navy);text-decoration:none;white-space:nowrap}
+.chip b{color:var(--gold);font-weight:700;margin-inline-start:4px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section.part{scroll-margin-top:64px;padding-top:22px}
+section.part h2{margin:0 0 10px;font-size:20px;color:var(--navy);display:flex;align-items:baseline;gap:8px}
+section.part h2 small{font-size:14px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}}
+.ph{position:relative;display:block;padding:0;border:0;background:#e9e2d6;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.ph:hover img{transform:scale(1.03)}
+.ph.tall{aspect-ratio:2/3;grid-row:span 2}
+.lb{position:fixed;inset:0;z-index:50;background:rgb(8,20,36);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;flex-wrap:wrap}
+.lb .bar .sp{flex:1}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;touch-action:pan-y}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .nx{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb .nx svg{width:22px;height:22px}
+.lb .prev{right:10px}.lb .next{left:10px}
+.lb .x{background:transparent;border:0;color:#fff;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.lb .x svg{width:26px;height:26px}
+.lb .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.lb .cnt{font-size:14px;color:#c9d3de}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 30px;line-height:1.8}
+footer a{color:var(--navy);font-weight:700}
+.empty{padding:14px;background:#fbf6ee;border-radius:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero"><div class="wrap"><div class="kick">רטריט מקצועי · בולגריה · 29.11–3.12.26</div><h1>אלבום התמונות</h1><p id="hcount"></p></div></div>
+</header>
+<main class="wrap">
+  <div class="find">
+    <h2>מצאו את התמונות שלכם</h2>
+    <p>מצלמים סלפי או בוחרים תמונה שלכם, ומקבלים את כל התמונות מהרטריט שבהן אתם מופיעים.</p>
+    <div class="btns">
+      <label class="btn" for="selfie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>צילום סלפי</label>
+      <label class="btn alt" for="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>בחירת תמונה</label>
+    </div>
+    <input type="file" id="selfie" accept="image/*" capture="user" hidden>
+    <input type="file" id="pick" accept="image/*" hidden>
+    <div class="small">הזיהוי נעשה בתוך הטלפון או המחשב שלך. התמונה שבחרת לא נשלחת לשום מקום ולא נשמרת.</div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="res" id="res" hidden></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="ימי הרטריט"></nav>
+  <div id="parts"></div>
+</main>
+<footer>
+  <div>נבנה על ידי <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos</a></div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה">
+  <div class="bar">
+    <button class="x" id="lbx" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="cnt" id="lbc"></span><span class="sp"></span>
+    <a class="btn gold" id="lbd" download>הורדת התמונה</a>
+  </div>
+  <div class="stage" id="lbs">
+    <button class="nx prev" id="lbp" aria-label="הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <img id="lbi" alt="">
+    <button class="nx next" id="lbn" aria-label="הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+</div>
+<script>
+var PARTS = ["יום ראשון · 29.11", "יום שני · 30.11", "יום שלישי · 1.12"];
+var PH = [{"k":"r001","p":0,"w":1920,"h":1080,"t":"2026-11-29 04:55"},{"k":"r002","p":0,"w":1500,"h":2000,"t":"2026-11-29 05:22"},{"k":"r015","p":0,"w":1500,"h":2000,"t":"2026-11-29 11:52"},{"k":"r114","p":0,"w":1200,"h":1600,"t":"2026-11-29 11:56"},{"k":"r010","p":0,"w":900,"h":1600,"t":"2026-11-29 12:58"},{"k":"r115","p":0,"w":1200,"h":1600,"t":"2026-11-29 13:11"},{"k":"r004","p":0,"w":1920,"h":1080,"t":"2026-11-29 13:54"},{"k":"r011","p":0,"w":768,"h":1024,"t":"2026-11-29 14:14"},{"k":"r005","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:18"},{"k":"r116","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:18"},{"k":"r012","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:19"},{"k":"r014","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:19"},{"k":"r018","p":0,"w":1600,"h":1200,"t":"2026-11-29 14:19"},{"k":"r019","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:19"},{"k":"r020","p":0,"w":1200,"h":1600,"t":"2026-11-29 14:19"},{"k":"r006","p":0,"w":1920,"h":1080,"t":"2026-11-29 17:22"},{"k":"r008","p":0,"w":768,"h":1024,"t":"2026-11-29 17:58"},{"k":"r013","p":0,"w":1080,"h":1920,"t":"2026-11-29 17:58"},{"k":"r016","p":0,"w":1080,"h":1920,"t":"2026-11-29 17:58"},{"k":"r009","p":0,"w":1500,"h":2000,"t":"2026-11-29 18:00"},{"k":"r017","p":0,"w":899,"h":1599,"t":"2026-11-29 18:40"},{"k":"r021","p":1,"w":2000,"h":1500,"t":"2026-11-30 10:21"},{"k":"r022","p":1,"w":1080,"h":1920,"t":"2026-11-30 10:36"},{"k":"r023","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r024","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r025","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r026","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r027","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r028","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r029","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r030","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r031","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r032","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r033","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r034","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r035","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r036","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r037","p":1,"w":2000,"h":2000,"t":"2026-11-30 10:56"},{"k":"r038","p":1,"w":2000,"h":1125,"t":"2026-11-30 10:56"},{"k":"r039","p":1,"w":2000,"h":1125,"t":"2026-11-30 10:56"},{"k":"r040","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r041","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r042","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r043","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r044","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r045","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r046","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r047","p":1,"w":1500,"h":2000,"t":"2026-11-30 11:25"},{"k":"r048","p":1,"w":2000,"h":1500,"t":"2026-11-30 11:33"},{"k":"r049","p":1,"w":2000,"h":1500,"t":"2026-11-30 11:33"},{"k":"r050","p":1,"w":2000,"h":1500,"t":"2026-11-30 11:33"},{"k":"r051","p":1,"w":2000,"h":1500,"t":"2026-11-30 11:33"},{"k":"r052","p":1,"w":2000,"h":1500,"t":"2026-11-30 11:33"},{"k":"r053","p":1,"w":1200,"h":1600,"t":"2026-11-30 13:07"},{"k":"r054","p":1,"w":2000,"h":1125,"t":"2026-11-30 17:24"},{"k":"r055","p":2,"w":1200,"h":1600,"t":"2026-12-01 09:24"},{"k":"r056","p":2,"w":1200,"h":1600,"t":"2026-12-01 09:24"},{"k":"r057","p":2,"w":2000,"h":1500,"t":"2026-12-01 09:58"},{"k":"r058","p":2,"w":2000,"h":1500,"t":"2026-12-01 09:58"},{"k":"r059","p":2,"w":2000,"h":1500,"t":"2026-12-01 09:58"},{"k":"r060","p":2,"w":2000,"h":1500,"t":"2026-12-01 09:58"},{"k":"r061","p":2,"w":1200,"h":1600,"t":"2026-12-01 10:54"},{"k":"r062","p":2,"w":1200,"h":1600,"t":"2026-12-01 10:54"},{"k":"r063","p":2,"w":1200,"h":1600,"t":"2026-12-01 10:59"},{"k":"r064","p":2,"w":1200,"h":1600,"t":"2026-12-01 10:59"},{"k":"r065","p":2,"w":1920,"h":1080,"t":"2026-12-01 14:45"},{"k":"r066","p":2,"w":2000,"h":1506,"t":"2026-12-01 17:04"},{"k":"r067","p":2,"w":1506,"h":2000,"t":"2026-12-01 17:04"},{"k":"r068","p":2,"w":1125,"h":2000,"t":"2026-12-01 17:24"},{"k":"r069","p":2,"w":1125,"h":2000,"t":"2026-12-01 17:24"},{"k":"r070","p":2,"w":1125,"h":2000,"t":"2026-12-01 17:24"},{"k":"r071","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r072","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r073","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r074","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r075","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r076","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r077","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r078","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r079","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r080","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r081","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r082","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r083","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r084","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r085","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r086","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r087","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r088","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r089","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:26"},{"k":"r090","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r091","p":2,"w":2000,"h":1500,"t":"2026-12-01 17:26"},{"k":"r092","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:38"},{"k":"r093","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r094","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r095","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r096","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r097","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r098","p":2,"w":1200,"h":1600,"t":"2026-12-01 17:41"},{"k":"r099","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r100","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r101","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r102","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r103","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r104","p":2,"w":1200,"h":1600,"t":"2026-12-01 17:41"},{"k":"r105","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r106","p":2,"w":1600,"h":1200,"t":"2026-12-01 17:41"},{"k":"r107","p":2,"w":920,"h":2000,"t":"2026-12-01 17:42"},{"k":"r108","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:42"},{"k":"r109","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:42"},{"k":"r110","p":2,"w":1500,"h":2000,"t":"2026-12-01 17:42"},{"k":"r111","p":2,"w":1600,"h":1200,"t":"2026-12-01 18:19"},{"k":"r112","p":2,"w":1200,"h":1600,"t":"2026-12-01 18:19"},{"k":"r113","p":2,"w":1600,"h":1200,"t":"2026-12-01 18:57"}];
+var FA = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/";
+var TH = 0.5, SURE = 0.47;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+$("hcount").textContent = PH.length + " תמונות מהרטריט, לפי ימים";
+
+function tile(p, list, i) {
+  return '<button class="ph' + (p.h > p.w ? " tall" : "") + '" data-l="' + list + '" data-i="' + i + '" aria-label="תמונה ' + (i + 1) + '"><img loading="lazy" src="t/' + p.k + '.jpg" alt=""></button>';
+}
+var LISTS = {};
+(function draw() {
+  var nav = "", body = "";
+  PARTS.forEach(function (name, pi) {
+    var ps = PH.filter(function (p) { return p.p === pi; });
+    if (!ps.length) return;
+    LISTS["s" + pi] = ps;
+    nav += '<a class="chip" href="#part' + pi + '">' + esc(name) + "<b>" + ps.length + "</b></a>";
+    body += '<section class="part" id="part' + pi + '"><h2>' + esc(name) + "<small>" + ps.length + " תמונות</small></h2><div class=\"grid\">" +
+      ps.map(function (p, i) { return tile(p, "s" + pi, i); }).join("") + "</div></section>";
+  });
+  $("nav").innerHTML = nav; $("parts").innerHTML = body;
+})();
+/* highlight the part in view */
+(function () {
+  var chips = [].slice.call(document.querySelectorAll(".chip"));
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      chips.forEach(function (c) { var on = c.getAttribute("href") === "#" + e.target.id; c.classList.toggle("on", on); if (on && c.scrollIntoView) c.parentNode.scrollTo({left: c.offsetLeft - c.parentNode.clientWidth / 2 + c.clientWidth / 2, behavior: "smooth"}); });
+    });
+  }, {rootMargin: "-40% 0px -55% 0px"});
+  document.querySelectorAll("section.part").forEach(function (s) { io.observe(s); });
+})();
+
+/* ---- lightbox ---- */
+var LB = {l: null, i: 0};
+function lbShow() {
+  var ps = LISTS[LB.l], p = ps[LB.i];
+  $("lbi").src = "f/" + p.k + ".jpg";
+  $("lbc").textContent = (LB.i + 1) + " / " + ps.length;
+  $("lbd").href = "f/" + p.k + ".jpg"; $("lbd").setAttribute("download", "retreat-" + p.k + ".jpg");
+  $("lbp").style.visibility = LB.i > 0 ? "visible" : "hidden";
+  $("lbn").style.visibility = LB.i < ps.length - 1 ? "visible" : "hidden";
+}
+function lbOpen(l, i) { LB.l = l; LB.i = i; lbShow(); $("lb").classList.add("on"); document.body.style.overflow = "hidden"; }
+function lbClose() { $("lb").classList.remove("on"); document.body.style.overflow = ""; $("lbi").removeAttribute("src"); }
+function lbGo(d) { var n = LB.i + d; if (n < 0 || n >= LISTS[LB.l].length) return; LB.i = n; lbShow(); }
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".ph");
+  if (b) lbOpen(b.getAttribute("data-l"), +b.getAttribute("data-i"));
+});
+$("lbx").onclick = lbClose; $("lbp").onclick = function () { lbGo(-1); }; $("lbn").onclick = function () { lbGo(1); };
+$("lbs").addEventListener("click", function (e) { if (e.target === $("lbs")) lbClose(); });
+document.addEventListener("keydown", function (e) {
+  if (!$("lb").classList.contains("on")) return;
+  if (e.key === "Escape") lbClose(); else if (e.key === "ArrowLeft") lbGo(1); else if (e.key === "ArrowRight") lbGo(-1);
+});
+(function () { var x0 = null; var s = $("lbs");
+  s.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+  s.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) lbGo(dx > 0 ? 1 : -1); });
+})();
+
+/* ---- find me ---- */
+var FACES = null, READY = null;
+function status(t) { $("status").textContent = t; }
+function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function prepare() {
+  if (READY) return READY;
+  READY = loadScript(FA + "dist/face-api.js").then(function () {
+    return Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(FA + "model/"), faceapi.nets.faceLandmark68Net.loadFromUri(FA + "model/"),
+      faceapi.nets.faceRecognitionNet.loadFromUri(FA + "model/"), fetch("faces.json").then(function (r) { return r.json(); })]);
+  }).then(function (a) {
+    var raw = a[3]; FACES = [];
+    Object.keys(raw).forEach(function (k) {
+      raw[k].forEach(function (f) {
+        var b = atob(f[1]), v = new Float32Array(128);
+        for (var i = 0; i < 128; i++) { var c = b.charCodeAt(i); v[i] = (c > 127 ? c - 256 : c) * f[0] / 127; }
+        FACES.push({k: k, v: v});
+      });
+    });
+  });
+  READY.catch(function () { READY = null; });
+  return READY;
+}
+function dist(a, b) { var s = 0; for (var i = 0; i < 128; i++) { var d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); }
+function onFile(e) {
+  var f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  $("res").hidden = true;
+  status("טוענים את כלי הזיהוי. בפעם הראשונה זה לוקח כמה שניות…");
+  var url = URL.createObjectURL(f), img = new Image();
+  var imgReady = new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = url; });
+  Promise.all([prepare(), imgReady]).then(function () {
+    status("מחפשים את הפנים שלך בתמונות…");
+    /* a big selfie is slow to scan: work on a copy up to 1200px */
+    var sc = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return faceapi.detectAllFaces(c, new faceapi.SsdMobilenetv1Options({minConfidence: 0.5})).withFaceLandmarks().withFaceDescriptors();
+  }).then(function (ds) {
+    URL.revokeObjectURL(url);
+    if (!ds || !ds.length) { status(""); showRes(null, "לא זיהינו פנים בתמונה. נסו תמונה שבה הפנים קרובות, מלפנים ובאור טוב."); return; }
+    ds.sort(function (a, b) { return b.detection.box.area - a.detection.box.area; });
+    var me = ds[0].descriptor, best = {};
+    FACES.forEach(function (f) { var d = dist(me, f.v); if (d < TH && (best[f.k] == null || d < best[f.k])) best[f.k] = d; });
+    var byT = function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; };
+    var ps = PH.filter(function (p) { return best[p.k] != null && best[p.k] < SURE; }).sort(byT);
+    var mb = PH.filter(function (p) { return best[p.k] != null && best[p.k] >= SURE; }).sort(byT);
+    status("");
+    showRes(ps, null, mb);
+  }).catch(function () { status(""); showRes(null, "משהו השתבש בטעינה. בדקו את החיבור לאינטרנט ונסו שוב."); });
+}
+function showRes(ps, msg, mb) {
+  mb = mb || [];
+  var r = $("res"); r.hidden = false;
+  if (!ps) { r.innerHTML = '<div class="empty">' + esc(msg) + "</div>"; return; }
+  if (!ps.length && mb.length) { ps = mb; mb = []; }
+  if (!ps.length) { r.innerHTML = '<div class="empty">לא מצאנו אותך בתמונות. אפשר לנסות תמונה אחרת: פנים מלפנים, באור טוב, בלי משקפי שמש. ואפשר גם לדפדף לפי ימים למטה.</div>'; return; }
+  LISTS.me = ps; LISTS.mb = mb;
+  r.innerHTML = "<h3>מצאנו " + (ps.length === 1 ? "תמונה אחת" : ps.length + " תמונות") + "</h3>" +
+    '<div class="small" style="margin:0 0 10px">ייתכן שיופיעו גם תמונות של מישהו דומה, וייתכן שתמונות שצולמו מהצד או מרחוק לא נמצאו.</div>' +
+    '<div class="grid">' + ps.map(function (p, i) { return tile(p, "me", i); }).join("") + "</div>" +
+    (mb.length ? '<h3 style="margin-top:18px">אולי גם אלה</h3><div class="small" style="margin:0 0 10px">פחות בטוח שזה את.ה.</div><div class="grid">' + mb.map(function (p, i) { return tile(p, "mb", i); }).join("") + "</div>" : "") +
+    '<div class="btns"><button class="btn gold" id="zip">הורדת כל ' + (ps.length === 1 ? "התמונה" : ps.length + " התמונות") + "</button></div>";
+  $("zip").onclick = function () { zipAll(ps, this); };
+  r.scrollIntoView({behavior: "smooth", block: "start"});
+}
+function zipAll(ps, btn) {
+  btn.disabled = true; var t0 = btn.textContent; btn.textContent = "מכינים את הקובץ…";
+  loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js").then(function () {
+    var z = new JSZip(), n = 0;
+    return Promise.all(ps.map(function (p, i) {
+      return fetch("f/" + p.k + ".jpg").then(function (r) { return r.blob(); }).then(function (b) {
+        z.file("retreat-" + String(i + 1).padStart(3, "0") + ".jpg", b); n++; btn.textContent = "מכינים את הקובץ… " + n + "/" + ps.length;
+      });
+    })).then(function () { return z.generateAsync({type: "blob"}); });
+  }).then(function (blob) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "retreat-hatmunot-sheli.zip";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    btn.disabled = false; btn.textContent = t0;
+  }).catch(function () { btn.disabled = false; btn.textContent = t0; status("ההורדה נכשלה. אפשר לפתוח כל תמונה ולהוריד אותה לבד."); });
+}
+$("selfie").onchange = onFile; $("pick").onchange = onFile;
+</script>
+</body>
+</html>
