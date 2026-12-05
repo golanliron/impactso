@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אושר הוא לא במקרה · רויטל אמיר · הרצאות, סדנאות וליווי למנהלים</title>
+<meta name="description" content="רויטל אמיר: הרצאה, מיני סדנה וליווי מלא בשני מסלולים — מנהיגות מחברת ואושר ארגוני.">
+<meta property="og:title" content="אושר הוא לא במקרה · רויטל אמיר">
+<meta property="og:description" content="הרצאה, מיני סדנה וליווי מלא למנהלים ולצוותים: מנהיגות מחברת ואושר ארגוני.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2f52;--navy2:#2b5a7a;--teal:#3a8f86;--teal2:#5fb3a6;--gold:#c8955a;--gold2:#e2b886;--paper:#fbfaf7;--ink:#1d2b3a;--muted:#5a6b7c;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+em{font-style:normal}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.lbl{display:inline-flex;align-items:center;gap:14px;font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.lbl::before{content:"";width:44px;height:2px;background:var(--gold2)}
+h2.t{text-wrap:balance;margin-top:12px;font-size:clamp(32px,4.4vw,52px);font-weight:900;color:var(--navy);line-height:1.1;letter-spacing:-.01em}
+.rule{display:block;width:120px;height:3px;background:var(--gold2);margin-top:22px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font:700 18px 'Heebo',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn.pri{background:var(--navy);color:#fff;box-shadow:0 14px 30px -16px rgba(15,47,82,.7)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(15,47,82,.8)}
+.btn.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--gold2)}
+.btn.sec:hover{background:rgba(226,184,134,.15)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* פתיחה */
+.hero{position:relative;min-height:min(100vh,900px);display:flex;flex-direction:column;align-items:center;padding:110px 0 0;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 42% 46% at 94% 2%,rgba(95,179,166,.17),transparent 70%),radial-gradient(ellipse 46% 50% at 3% 99%,rgba(226,184,134,.22),transparent 70%),var(--paper)}
+.hero .who{font-size:clamp(18px,2vw,24px);font-weight:600;color:var(--navy2);letter-spacing:.04em}
+.hero h1{margin-top:16px;font-size:clamp(52px,9vw,118px);font-weight:900;color:var(--navy);line-height:.98;letter-spacing:-.02em}
+.hero h1 em{color:var(--teal)}
+.hero .yr{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.hero .yr i{display:block;width:clamp(30px,8vw,90px);height:2px;background:var(--gold2)}
+.hero .yr span{font-size:clamp(20px,3vw,34px);font-weight:700;color:var(--navy2)}
+.hero .yr span em{color:var(--gold)}
+.hero .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.hero .art{position:relative;width:100%;max-width:1400px;height:clamp(220px,34vw,420px);margin-top:20px;pointer-events:none}
+.hero .art svg{width:100%;height:100%;display:block}
+.rise{animation:rise 1s var(--ease) both;animation-delay:calc(.15s + var(--i,0)*.12s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* איור */
+.node{animation:drift var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}}
+.dot{transform-box:fill-box;transform-origin:center;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+path.cn{stroke-dasharray:4 6;animation:flow 1.4s linear infinite;opacity:.7}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.ppl{animation:bob 4.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.needle{transform-box:fill-box;transform-origin:center;animation:wob 8s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.spin{transform-box:view-box;transform-origin:500px 245px;animation:spin 160s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:pulse 5.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.18}50%{transform:scale(1.8);opacity:.05}}
+
+/* הסיפור */
+.dark{background:radial-gradient(ellipse 50% 55% at 92% 0%,rgba(95,179,166,.22),transparent 70%),radial-gradient(ellipse 55% 60% at 4% 100%,rgba(200,149,90,.25),transparent 70%),linear-gradient(160deg,#123a63,#0b2542);color:#dfe7ee}
+.dark .lbl{color:var(--gold2)}
+.dark h2.t{color:#fff}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.story .q{font-size:clamp(22px,2.4vw,30px);line-height:1.45;margin-top:28px;color:#dfe7ee}
+.story .q b{color:var(--gold2);font-weight:700;display:block;margin-top:10px}
+.roles{display:flex;flex-direction:column;gap:16px}
+.role{position:relative;padding:22px 26px 22px 70px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(226,184,134,.3)}
+.role::before{content:"";position:absolute;right:0;top:18px;bottom:18px;width:5px;border-radius:4px 0 0 4px;background:var(--c)}
+.role h3{font-size:24px;font-weight:800;color:#fff}
+.role p{margin-top:4px;font-size:18px;color:#c9d6e1}
+.role .n{position:absolute;left:24px;top:14px;font-size:44px;font-weight:300;color:var(--gold2);line-height:1}
+
+/* מסלולים */
+.tabs{display:inline-flex;margin-top:34px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 10px 30px -18px rgba(15,47,82,.4),inset 0 0 0 1px rgba(226,184,134,.5)}
+.tab{border:0;background:none;padding:14px 28px;border-radius:999px;font:700 19px 'Heebo',sans-serif;color:var(--navy2);cursor:pointer;transition:background .3s,color .3s}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.track{display:none;margin-top:40px}
+.track.on{display:block;animation:rise .7s var(--ease) both}
+.track .intro{max-width:780px;font-size:clamp(19px,2vw,23px);color:var(--ink)}
+.track .intro b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;font-size:17px;font-weight:600;color:var(--navy);box-shadow:inset 0 0 0 1px rgba(15,47,82,.12)}
+.chip i{font-style:normal;font-weight:300;color:var(--gold);font-size:15px}
+.src{margin-top:14px;font-size:15px;color:var(--muted)}
+.src b{color:var(--navy2)}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.prod{position:relative;display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:24px;background:#fff;box-shadow:0 18px 50px -30px rgba(15,47,82,.45),inset 0 0 0 2px rgba(226,184,134,.4);transition:transform .3s var(--ease),box-shadow .3s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 26px 60px -30px rgba(15,47,82,.55),inset 0 0 0 2px var(--gold2)}
+.prod.feat{background:linear-gradient(160deg,#123a63,#0b2542);color:#dfe7ee;box-shadow:0 26px 60px -28px rgba(15,47,82,.8)}
+.prod .ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--navy)}
+.prod.feat .ic{background:rgba(226,184,134,.16)}
+.prod .ic svg{width:30px;height:30px;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prod h3{margin-top:20px;font-size:28px;font-weight:900;color:var(--navy)}
+.prod.feat h3{color:#fff}
+.prod .dur{margin-top:4px;font-size:17px;font-weight:600;color:var(--teal)}
+.prod.feat .dur{color:var(--teal2)}
+.prod ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod li{position:relative;padding-right:22px;font-size:17px;line-height:1.45}
+.prod li::before{content:"";position:absolute;right:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--gold2)}
+.prod .price{margin-top:24px;padding-top:18px;border-top:1px solid rgba(15,47,82,.1);font-size:32px;font-weight:900;color:var(--navy)}
+.prod.feat .price{border-color:rgba(226,184,134,.3);color:var(--gold2);font-size:26px}
+.prod .price small{font-size:16px;font-weight:500;color:var(--muted)}
+.prod .btn{margin-top:18px;justify-content:center}
+.prod.feat .btn.sec{color:#fff}
+.who-for{margin-top:34px;font-size:17px;color:var(--muted)}
+
+/* טופס */
+.reg{background:radial-gradient(ellipse 50% 60% at 100% 0%,rgba(95,179,166,.14),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(226,184,134,.2),transparent 70%),#f4f1ea}
+.form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:860px;padding:36px;border-radius:26px;background:#fff;box-shadow:0 24px 60px -36px rgba(15,47,82,.5),inset 0 0 0 1px rgba(226,184,134,.5)}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-size:16px;font-weight:700;color:var(--navy)}
+.f label span{color:var(--gold);font-weight:800}
+.f input,.f select,.f textarea{font:500 17px 'Heebo',sans-serif;color:var(--ink);padding:13px 16px;border-radius:12px;border:1.5px solid #d9dee4;background:#fcfcfb;transition:border-color .2s,box-shadow .2s;width:100%}
+.f input[type=tel],.f input[type=email]{direction:ltr;text-align:right}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(58,143,134,.14)}
+.f textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;right:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.form{position:relative}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.msg{font-size:17px;font-weight:600}
+.msg.err{color:#b4442f}
+.done{display:none;grid-column:1/-1;text-align:center;padding:30px 10px}
+.done .ok{width:74px;height:74px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--teal)}
+.done .ok svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.done h3{margin-top:18px;font-size:30px;font-weight:900;color:var(--navy)}
+.done p{margin-top:8px;font-size:18px;color:var(--muted)}
+.form.sent .f,.form.sent .send{display:none}
+.form.sent .done{display:block}
+
+footer{padding:34px 0;text-align:center;font-size:15px;color:var(--muted)}
+footer a{color:var(--navy2);font-weight:700;text-decoration:none}
+
+@media (max-width:900px){
+  section{padding:70px 0}
+  .story{grid-template-columns:1fr;gap:36px}
+  .prods{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr;padding:24px 20px}
+  .tabs{display:flex;width:100%}
+  .tab{flex:1;padding:12px 10px;font-size:17px}
+  .hero{padding-top:80px;min-height:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="who rise" style="--i:0">רויטל אמיר</div>
+  <h1 class="rise" style="--i:1">אושר הוא <em>לא במקרה</em></h1>
+  <div class="yr rise" style="--i:2"><i></i><span>לראות את הטוב<em>.</em> להאמין באנשים<em>.</em> ליצור את האפשרי<em>.</em></span><i></i></div>
+  <div class="cta rise" style="--i:3">
+    <a class="btn pri" href="#rishum">להשארת פרטים <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <a class="btn sec" href="#maslulim">ההרצאות והסדנאות</a>
+  </div>
+  <div class="art" aria-hidden="true"><svg id="art" viewBox="0 0 1000 490" preserveAspectRatio="xMidYMid slice"></svg></div>
+</header>
+
+<section class="dark">
+  <div class="wrap story">
+    <div>
+      <div class="lbl">המצפן שלי</div>
+      <h2 class="t">לא בחרתי בכל מה שקרה לי</h2>
+      <span class="rule"></span>
+      <p class="q">אבל למדתי שיש לי אפשרות לבחור מה אני עושה עם מה שקרה לי.
+        <b>תפיסת המנהיגות שלי צמחה מהחיים עצמם.</b></p>
+    </div>
+    <div class="roles">
+      <div class="role" style="--c:var(--teal)"><span class="n">1</span><h3>כיועצת</h3><p>להקשיב ולראות את האדם.</p></div>
+      <div class="role" style="--c:var(--gold)"><span class="n">2</span><h3>כמנהלת</h3><p>חיבורים ואושר ארגוני.</p></div>
+      <div class="role" style="--c:var(--teal2)"><span class="n">3</span><h3>כמפקחת</h3><p>להפוך חזון, רעיונות וחדשנות לעשייה רחבה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="maslulim">
+  <div class="wrap">
+    <div class="lbl">שני מסלולים · שלוש דרכים</div>
+    <h2 class="t">מה מתאים לארגון שלכם?</h2>
+    <span class="rule"></span>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="manhigut">מנהיגות מחברת</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="osher">אושר ארגוני</button>
+    </div>
+
+    <div class="track on" id="t-manhigut">
+      <p class="intro">מהסיפור האישי של רויטל אל <b>שישה עקרונות מצפן</b> למנהיגות שרואה אנשים, מאמינה בהם ויוצרת את האפשרי.</p>
+      <div class="chips">
+        <span class="chip"><i>01</i>משמעות</span><span class="chip"><i>02</i>ראיית הטוב</span><span class="chip"><i>03</i>אנשים ושייכות</span>
+        <span class="chip"><i>04</i>מסוגלות</span><span class="chip"><i>05</i>השפעה</span><span class="chip"><i>06</i>אושר ארגוני</span>
+      </div>
+    </div>
+    <div class="track" id="t-osher">
+      <p class="intro">לא מספיק לבנות ארגון מצליח. צריך לבנות <b>ארגון שאנשים רוצים להצליח בו</b>. מהסיפור האישי אל ארבעת ממדי האושר ואל פעולות ניהוליות ליום־יום.</p>
+      <div class="chips">
+        <span class="chip"><i>מנטלי</i>להפוך קושי לאתגר</span><span class="chip"><i>רגשי</i>מילה טובה והכרת תודה</span>
+        <span class="chip"><i>פיזי</i>מנוחה ואיזון</span><span class="chip"><i>חברתי</i>צוות, אמון וקהילה</span>
+      </div>
+      <p class="src">ארבעת הממדים בהשראת <b>אורן אפל</b> וחברת <b dir="ltr">PLUS</b></p>
+    </div>
+
+    <div class="prods">
+      <article class="prod">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+        <h3>הרצאה</h3>
+        <div class="dur">שעה ורבע</div>
+        <ul>
+          <li>הסיפור האישי והעקרונות שצמחו ממנו</li>
+          <li data-m="manhigut">ששת עקרונות המצפן למנהיגות מחברת</li>
+          <li data-m="osher">ארבעת ממדי האושר הארגוני</li>
+          <li>קישור לכלי המצפן לחשיבה עצמית ולקלפי השאלות</li>
+        </ul>
+        <div class="price">4,000 ₪ <small>+ מע"מ</small></div>
+        <a class="btn sec" href="#rishum" data-p="הרצאה">לבחירה</a>
+      </article>
+      <article class="prod">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5A6 6 0 0 1 22 20"/></svg></span>
+        <h3>מיני סדנה</h3>
+        <div class="dur">3 שעות</div>
+        <ul>
+          <li>ההרצאה המלאה</li>
+          <li>עבודה סדנאית על השאלות למחשבה</li>
+          <li>עבודה עם קלפי "רגע למחשבה"</li>
+          <li data-m="manhigut">ערכת העוגנים: מה אעשה אחרת ממחר בבוקר</li>
+          <li data-m="osher">מארבעה ממדים לפעולות ניהוליות בארגון שלכם</li>
+        </ul>
+        <div class="price">7,000 ₪ <small>+ מע"מ</small></div>
+        <a class="btn sec" href="#rishum" data-p="מיני סדנה">לבחירה</a>
+      </article>
+      <article class="prod feat">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+        <h3>ליווי מלא</h3>
+        <div class="dur">תהליך של 3–4 חודשים</div>
+        <ul>
+          <li>מפגש פתיחה: ההרצאה</li>
+          <li>4 מפגשי סדנה, כל אחד 3 שעות</li>
+          <li>כלי המצפן בתחילת התהליך ובסופו, כדי לראות את השינוי</li>
+          <li>שיחות אישיות עם המנהל/ת</li>
+        </ul>
+        <div class="price">בהתאמה אישית</div>
+        <a class="btn sec" href="#rishum" data-p="ליווי מלא">לבחירה</a>
+      </article>
+    </div>
+    <p class="who-for">למנהלים, לצוותי הנהלה ולארגונים: בחינוך, ברשויות, בעמותות ובעסקים.</p>
+  </div>
+</section>
+
+<section class="reg" id="rishum">
+  <div class="wrap">
+    <div class="lbl">השארת פרטים</div>
+    <h2 class="t">נשמח לשמוע על הארגון שלכם</h2>
+    <span class="rule"></span>
+
+    <form class="form" id="form" novalidate>
+      <div class="f"><label for="name">שם מלא <span>*</span></label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="org">ארגון</label><input id="org" name="org" autocomplete="organization"></div>
+      <div class="f"><label for="role">תפקיד</label><input id="role" name="role" autocomplete="organization-title"></div>
+      <div class="f"><label for="phone">טלפון <span>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="f full"><label for="email">מייל <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="track">מסלול</label>
+        <select id="track" name="track"><option>מנהיגות מחברת</option><option>אושר ארגוני</option><option>עוד לא בטוח/ה</option></select></div>
+      <div class="f"><label for="product">מה מעניין אתכם?</label>
+        <select id="product" name="product"><option>הרצאה</option><option>מיני סדנה</option><option>ליווי מלא</option><option>עוד לא בטוח/ה</option></select></div>
+      <div class="f full"><label for="size">כמה משתתפים בערך?</label><input id="size" name="size" inputmode="numeric"></div>
+      <div class="f full"><label for="notes">משהו שחשוב שנדע?</label><textarea id="notes" name="notes" placeholder="מועד מבוקש, קהל, מה הייתם רוצים שיקרה במפגש"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">אתר</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="send">
+        <button class="btn pri" type="submit" id="go">שליחה <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+      <div class="done">
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>תודה, הפרטים התקבלו</h3>
+        <p>שלחנו לכם מייל אישור, ורויטל תחזור אליכם בימים הקרובים.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>רויטל אמיר · אושר הוא לא במקרה &nbsp;·&nbsp; <a href="https://impactos.co.il/" target="_blank" rel="noopener">impactos</a></footer>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyPPQY1C7DVn0wjDiRSHnWsHhu6qQAcy6E3Gp4F6lA2JmzslhSIWWH0NfOn3x3shZQm/exec';
+
+/* מסלולים */
+const tabs=[...document.querySelectorAll('.tab')];
+function setTrack(t){
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('.track').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));
+  document.querySelectorAll('[data-m]').forEach(li=>li.hidden=li.dataset.m!==t);
+  document.getElementById('track').value=t==='osher'?'אושר ארגוני':'מנהיגות מחברת';
+}
+tabs.forEach(b=>b.onclick=()=>setTrack(b.dataset.t));
+setTrack('manhigut');
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('product').value=a.dataset.p;}));
+
+/* טופס */
+const form=document.getElementById('form'),msg=document.getElementById('msg'),go=document.getElementById('go');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='msg';msg.textContent='';
+  const d=Object.fromEntries(new FormData(form));
+  for(const k in d)d[k]=String(d[k]).trim();
+  const bad=(id,t)=>{msg.className='msg err';msg.textContent=t;document.getElementById(id).focus();};
+  if(!d.name)return bad('name','נא למלא שם');
+  if(!/^[\d\s\-+()]{9,}$/.test(d.phone)||d.phone.replace(/\D/g,'').length<9)return bad('phone','נא למלא מספר טלפון תקין');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))return bad('email','נא למלא כתובת מייל תקינה');
+  go.disabled=true;go.style.opacity=.6;msg.textContent='שולחים…';
+  try{
+    const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify(d),credentials:'omit',redirect:'follow'});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'');
+    form.classList.add('sent');form.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+    msg.className='msg err';msg.textContent=(err.message&&err.message.length<60&&/[א-ת]/.test(err.message)?err.message:'השליחה לא הצליחה')+'. נסו שוב בעוד רגע.';
+  }finally{go.disabled=false;go.style.opacity='';}
+});
+
+/* איור המצפן והגלים (כמו במצגת) */
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('art');
+(function(){
+  const C=245,add=(tag,a,p=svg)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e;};
+  add('defs',{}).innerHTML='<radialGradient id="hg"><stop offset="0" stop-color="#e2b886" stop-opacity=".45"/><stop offset="1" stop-color="#e2b886" stop-opacity="0"/></radialGradient>';
+  add('circle',{cx:500,cy:C,r:210,fill:'url(#hg)'});
+  const W=[];
+  for(let i=0;i<13;i++){const a=34+i*9,k=.0058+i*.0007,ph=i*.75;
+    const p=add('path',{fill:'none',stroke:i%3===0?'#2b5a7a':(i%3===1?'#c8955a':'#e2b886'),'stroke-width':i%3===2?1.6:1.2,opacity:.6});W.push({p,a,k,ph,i});}
+  const sp=add('g',{class:'spin'});
+  [62,96,130].forEach((r,j)=>add('circle',{cx:500,cy:C,r,fill:'none',stroke:'#c8955a','stroke-width':j?0.8:1.2,opacity:j?.32:.55,'stroke-dasharray':j===2?'3 7':''},sp));
+  add('line',{x1:500,y1:C-200,x2:500,y2:C+200,stroke:'#c8955a','stroke-width':.8,opacity:.45});
+  add('line',{x1:330,y1:C,x2:670,y2:C,stroke:'#c8955a','stroke-width':.8,opacity:.45});
+  const g=add('g',{transform:`translate(500,${C}) scale(1.35) translate(-500,-110)`});
+  g.innerHTML=`<g class="needle"><polygon points="500,42 511,110 500,110" fill="#0f2f52"/><polygon points="500,42 489,110 500,110" fill="#2b5a7a"/>
+   <polygon points="500,178 489,110 500,110" fill="#c8955a"/><polygon points="500,178 511,110 500,110" fill="#e2b886"/>
+   <polygon points="568,110 500,99 500,110" fill="#2b5a7a"/><polygon points="568,110 500,121 500,110" fill="#0f2f52"/>
+   <polygon points="432,110 500,121 500,110" fill="#2b5a7a"/><polygon points="432,110 500,99 500,110" fill="#0f2f52"/>
+   <g opacity=".75"><polygon points="536,74 504,106 500,110" fill="#c8955a"/><polygon points="464,146 496,114 500,110" fill="#c8955a"/>
+   <polygon points="464,74 496,106 500,110" fill="#c8955a"/><polygon points="536,146 504,114 500,110" fill="#c8955a"/></g>
+   <circle cx="500" cy="110" r="4" fill="#fff" stroke="#0f2f52" stroke-width="1.5"/></g>`;
+  [[60,C+18,.95,'#c8955a'],[128,C+2,1.15,'#2b5a7a'],[200,C-8,1.45,'#c8955a'],[272,C+6,1.15,'#2b5a7a'],[333,C+22,.9,'#c8955a']].forEach(([x,y,s,c])=>{
+    add('g',{transform:`translate(${x},${y}) scale(${s})`}).innerHTML=`<g class="ppl" style="--d:${(-x/90).toFixed(2)}s"><circle cx="0" cy="-30" r="15" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M-28 18 C-28 -6 28 -6 28 18" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></g>`;});
+  const cols=['#0f2f52','#2b5a7a','#5fb3a6','#c8955a','#9fb6c8'];let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let i=0;i<60;i++){const x=655+rnd()*335,y=C-190+rnd()*380,r=2.5+rnd()*6,c=cols[Math.floor(rnd()*cols.length)];
+    const nd=add('g',{class:'node'});nd.style.cssText=`--d:${(-rnd()*7).toFixed(2)}s;--dx:${(rnd()*16-8).toFixed(1)}px;--dy:${(rnd()*14-7).toFixed(1)}px;--t:${(5+rnd()*4).toFixed(1)}s`;
+    if(rnd()>.4){const len=Math.min(30+rnd()*80,995-x);add('path',{d:`M${x} ${y} L${x+len} ${y-len*.6*(rnd()>.5?1:0)}`,stroke:c,'stroke-width':1,opacity:.45,fill:'none',class:'cn'},nd);}
+    if(rnd()>.75){const h=add('circle',{cx:x,cy:y,r:r*2.2,fill:c,opacity:.15,class:'halo'},nd);h.style.animationDelay=(-rnd()*5)+'s';}
+    add('circle',{cx:x,cy:y,r,fill:c,class:'dot'},nd);}
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now();
+  function draw(now){const tt=(now-t0)/1000;
+    W.forEach(w=>{const ph=w.ph+tt*(.5+w.i*.05),A=w.a*(1+.14*Math.sin(tt*.6+w.i));let d='';
+      for(let x=-10;x<=1010;x+=8){const env=.12+.88*Math.abs(x-500)/500;d+=(x>-10?'L':'M')+x+' '+(C+A*env*Math.sin(x*w.k+ph)).toFixed(1);}w.p.setAttribute('d',d);});
+    if(!still)requestAnimationFrame(draw);}
+  draw(t0);
+})();
+</script>
+</body>
+</html>
