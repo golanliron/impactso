@@ -76,6 +76,19 @@ path.cn{stroke-dasharray:4 6;animation:flow 1.4s linear infinite;opacity:.7}
 .role p{margin-top:4px;font-size:18px;color:#c9d6e1}
 .role .n{position:absolute;left:24px;top:14px;font-size:44px;font-weight:300;color:var(--gold2);line-height:1}
 
+/* מהשטח */
+.field{background:#f4f1ea}
+.fgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;margin-top:40px;align-items:center}
+.photo{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(15,47,82,.7),0 0 0 1px rgba(15,47,82,.08);transform:rotate(-1.2deg)}
+.photo img{display:block;width:100%;height:auto}
+.quotes{display:flex;flex-direction:column;gap:22px}
+.qt{position:relative;padding:34px 34px 28px;border-radius:22px;background:#fff;box-shadow:0 18px 50px -30px rgba(15,47,82,.45),inset 0 0 0 2px rgba(226,184,134,.4)}
+.qt::before{content:"\201D";position:absolute;top:-14px;right:26px;font-size:96px;line-height:1;font-weight:900;color:var(--gold2)}
+.qt p{font-size:clamp(19px,1.8vw,22px);line-height:1.6;color:var(--ink)}
+.qt cite{display:block;margin-top:16px;font-style:normal;font-weight:800;font-size:18px;color:var(--navy)}
+.qt cite::before{content:"";display:inline-block;width:28px;height:2px;background:var(--gold);vertical-align:middle;margin-left:10px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr;gap:30px}.photo{transform:none}}
+
 /* מסלולים */
 .tabs{display:inline-flex;margin-top:34px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 10px 30px -18px rgba(15,47,82,.4),inset 0 0 0 1px rgba(226,184,134,.5)}
 .tab{border:0;background:none;padding:14px 28px;border-radius:999px;font:700 19px 'Heebo',sans-serif;color:var(--navy2);cursor:pointer;transition:background .3s,color .3s}
@@ -175,6 +188,24 @@ footer a{color:var(--navy2);font-weight:700;text-decoration:none}
       <div class="role" style="--c:var(--teal)"><span class="n">1</span><h3>כיועצת</h3><p>להקשיב ולראות את האדם.</p></div>
       <div class="role" style="--c:var(--gold)"><span class="n">2</span><h3>כמנהלת</h3><p>חיבורים ואושר ארגוני.</p></div>
       <div class="role" style="--c:var(--teal2)"><span class="n">3</span><h3>כמפקחת</h3><p>להפוך חזון, רעיונות וחדשנות לעשייה רחבה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="field">
+  <div class="wrap">
+    <div class="lbl">מהשטח</div>
+    <h2 class="t">מה אומרים אחרי ההרצאה</h2>
+    <span class="rule"></span>
+    <div class="fgrid">
+      <figure class="photo"><img src="harzaa.jpg" alt="רויטל אמיר מרצה מול קהל, על המסך: 2 מתנות, ליאור וליאל" loading="lazy" width="1600" height="1200"></figure>
+      <div class="quotes">
+        <!-- ציטוט חדש: להעתיק בלוק blockquote אחד ולהחליף את הטקסט והשם -->
+        <blockquote class="qt">
+          <p>אני עדיין תחת ההשראה מהשיחה של רויטל המדהימה... שבעומק של הדברים יש לכולנו מכנה משותף לעשות טוב בעולם. לתת תקווה ומשמעות מתוך אהבת האדם ואכפתיות לחברה בה אנו חיים.</p>
+          <cite>אלי גור</cite>
+        </blockquote>
+      </div>
     </div>
   </div>
 </section>
